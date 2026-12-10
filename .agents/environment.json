@@ -1,0 +1,9 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; command -v python3 >/dev/null 2>&1 || (sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3); python3 -m json.tool content/posts.json >/dev/null",
+  "terminals": [
+    {
+      "name": "Static Preview",
+      "command": "python3 -m http.server 8000"
+    }
+  ]
+}
